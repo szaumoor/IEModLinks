@@ -54,7 +54,7 @@
             <span class="games">BG:EE · BGII:EE · IWD:EE · EET</span>
           </summary>
           <div class="info">
-            <p class="description">Spend the next week reading the seemingly endless tweaks to fine tune your experience...</p>
+            <p class="description">Spend the next week reading the seemingly endless tweaks to fine-tune your experience…</p>
             <p>Did anybody say 'overnumerousness'?</p>
             <p>With over 300 components, at the time of writing, this tweak pack offers many ways of enhancing the vanilla game experience, with a high emphasis on component modularity and user preference.</p>
             <div class="resources">
@@ -83,8 +83,8 @@
             <span class="games">BG:EE · BGII:EE · IWD:EE · EET</span>
           </summary>
           <div class="info">
-            <p class="description">Like a shadow in the night of the Shadow Plane...</p>
-            <p>A comprehensive overhaul of the Shadowdancer kit, reworking features such as Hide in Plain Sight and Shadowstep, while increasing highly the variety of the kit's abilities, and its viability as a single-class option.</p>
+            <p class="description">I am vengeance. I am the night. I am… in plain sight.</p>
+            <p>A comprehensive overhaul of the Shadowdancer kit, reworking existing skills such as Hide in Plain Sight and Shadowstep, while giving them a much wider array of abilities, and increasing its viability as a single-class option.</p>
             <div class="resources">
               <a href="https://github.com/szaumoor/ZS_ShadowdancerOverhaul#readme" target="_blank" rel="noopener"
                 aria-label="Readme for Shadowdancer Overhaul">Readme</a>
@@ -111,8 +111,8 @@
             <span class="games">BG:EE · BGII:EE · EET</span>
           </summary>
           <div class="info">
-            <p class="description">Relics from Lordran, the Lands Between, Middle Earth, and others, are ripe for the picking.</p>
-            <p>A collection of self-contained items translated (or heavily inspired by) from other universes and carefully injected into the setting of the games, introducing consequently new weapon categories: rapiers, estocs, shuriken, and kukris.</p>
+            <p class="description">Relics from Lordran, the Lands Between, Middle-earth, and others, are ripe for the picking.</p>
+            <p>A collection of self-contained items translated (or heavily inspired by) from other universes and carefully injected into the setting of the games, bringing new weapon types into the game: rapiers, estocs, shuriken, and kukris.</p>
             <div class="resources">
               <a href="https://github.com/szaumoor/ZS_ItemPack#readme" target="_blank" rel="noopener"
                 aria-label="Readme for Item Pack">Readme</a>
@@ -140,7 +140,7 @@
           </summary>
           <div class="info">
             <p class="description"> Only if you want to make a Witcher jealous.</p>
-            <p>Selection of new consumables divided into three categories: potions to enhance the party, oils to coat your weapons with, remedial solutions to cure ailments, throwables such as Alchemist's Fire, as well as rare elixirs that confer long-lasting effects.</p>
+            <p>Selection of new consumables divided into five categories: potions to enhance the party, oils to coat your weapons with, remedial solutions to cure ailments, throwables such as Alchemist's Fire, as well as rare elixirs that confer long-lasting effects.</p>
             <div class="resources">
               <a href="https://github.com/szaumoor/ZS_Consumables#readme" target="_blank" rel="noopener"
                 aria-label="Readme for Consumables">Readme</a>
@@ -170,7 +170,7 @@
           </summary>
           <div class="info">
             <p class="description">"I can't backstab beholders"? Watch. Me.</p>
-            <p>Nothing is more off-putting for those that love sneak attacks than being surrounded by creatures that, more often than not, are immune to them without justification. This mod helps you remedy that in a fairly modular way. Your thief still has work to do in Throne of Bhaal.</p>
+            <p>You finally get behind a beholder, only to discover it's immune to backstabs. How convenient. This mod lets you choose which backstab immunities to remove as well as who gets to see through your invisibility. Your thief still has work to do in Throne of Bhaal.</p>
             <div class="resources">
               <a href="https://github.com/szaumoor/ZS_CanIStabYou-Mod#readme" target="_blank" rel="noopener"
                 aria-label="Readme for Can I Stab You?">Readme</a>
@@ -229,7 +229,7 @@
       </svg>
       <div>
         <h2 id="community-title">Dare to approach, mortal.</h2>
-        <p>Ask me about my mods, share bug reports, or participate in the brainstorming process.</p>
+        <p>Ask me about my mods, share bug reports, or participate in the psychic storms that could lead to the next cool thing.</p>
       </div>
       <a class="discord-link" href="https://discord.gg/DER6Ma92X4" target="_blank" rel="noopener">
         Join my Discord
@@ -255,6 +255,17 @@
       toggleView.textContent = allExpanded() ? 'Compact view' : 'Detailed view';
     }
 
+    function openLinkedMod() {
+      const target = document.getElementById(location.hash.slice(1));
+      const row = target?.closest('#mods article');
+      if (!row) return;
+
+      const mod = row.querySelector('details');
+      if (mod.open) return;
+      mod.open = true;
+      row.scrollIntoView();
+    }
+
     for (const mod of mods) {
       mod.addEventListener('toggle', updateViewLabel);
     }
@@ -276,6 +287,9 @@
     document.querySelector('#mod-count').textContent = mods.length + ' mods';
     updateViewLabel();
     document.querySelector('.view-controls').hidden = false;
+
+    window.addEventListener('hashchange', openLinkedMod);
+    openLinkedMod();
   </script>
 </body>
 
